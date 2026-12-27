@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Snake Bible</title>
+<meta name="claude:search" content="Snake Bible is a field guide to every snake species known to science, 4,251 of them, searchable by name, country, family, home and year it was found. Each has a drawn picture, dials for venom, aggression, closeness to humans and fatality, plus length, fangs, habitat and classification. Dark rainforest look. Also: reptile encyclopedia, snake app for kids, species checklist.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d281d">
+<style>
+@font-face{font-family:Figtree;src:url(fonts/figtree-400.woff2)format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree-600.woff2)format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree-800.woff2)format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:"Bowlby One";src:url(fonts/bowlby-400.woff2)format('woff2');font-weight:400;font-display:swap}
+</style>
+<style>
+:root{color-scheme:dark;--bg:#0d281d;--up:#163a2b;--line:#2b5743;--ink:#f3f7e6;--dim:#b4cbb5;--lime:#d3ec3c;--c0:#8fd94a;--c1:#f3e03c;--c2:#ffb52e;--c3:#ff7a2e;--c4:#ff3b2b}
+*{box-sizing:border-box;min-width:0}html{height:100%;scroll-padding-top:70px}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+button,input,select{font:inherit;font-size:16px;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+canvas{display:block;width:100%;height:auto}.wrap{max-width:1240px;margin:auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}[hidden]{display:none!important}
+.btn{white-space:nowrap;min-height:46px;padding:0 18px;border-radius:23px;border:2px solid var(--lime);background:none;color:var(--lime);font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="list">
+<style>
+#top{padding:max(20px,env(safe-area-inset-top)) 0 4px}#top h1{font-size:clamp(34px,8.5vw,54px);color:var(--lime)}#top p{margin:6px 0 0;color:var(--dim)}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line)}
+#q{width:100%;height:52px;border-radius:26px;border:2px solid var(--lime);background:var(--up);padding:0 20px}#q::placeholder{color:var(--dim)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:44px;padding:0 15px;border-radius:22px;border:1px solid var(--line);background:none}.chips [aria-pressed=true]{background:var(--lime);color:#13240f;border-color:var(--lime);font-weight:800}
+#sel{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-block:14px}@media(min-width:760px){#sel{grid-template-columns:repeat(4,1fr)}}
+#sel label{font-size:14px;color:var(--dim)}select{display:block;width:100%;height:46px;margin-top:4px;border-radius:12px;border:1px solid var(--line);background:var(--up);padding:0 8px;color:var(--ink)}
+#count{color:var(--dim);font-size:15px;padding-bottom:8px}#count b{color:var(--ink)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,164px),1fr));gap:12px}
+@media(min-width:800px){#grid{grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:16px}}
+.card{padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--up);text-align:left;display:flex;flex-direction:column;color:inherit}
+.card canvas{aspect-ratio:4/3;background:#1f4a37}.card div{padding:9px 12px 11px;display:flex;flex-direction:column;flex:1;gap:1px}
+.card b{line-height:1.2;font-weight:800;font-size:16px}.card i{font-style:italic;font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+.card .m{margin-top:auto;padding-top:7px;display:flex;align-items:center;gap:7px;font-size:13px;color:var(--dim)}
+.card .m u{text-decoration:none;flex:1;height:7px;border-radius:4px;background:#0a1f16;overflow:hidden;display:block}.card .m u::after{content:"";display:block;height:100%;width:var(--p);background:var(--c)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+#more{margin:22px auto 40px;display:block}#none{padding:40px 0 70px;text-align:center;color:var(--dim)}
+#load{padding:50px 0;text-align:center;color:var(--dim)}#load u{display:block;height:8px;max-width:320px;margin:14px auto;border-radius:4px;background:var(--up);overflow:hidden}#load u::after{content:"";display:block;height:100%;width:var(--p,5%);background:var(--lime)}
+</style>
+<div class="wrap" id="top"><h1>Snake Bible</h1><p id="sub">Every snake known to science</p></div>
+<div id="bar"><div class="wrap"><input id="q" type="search" placeholder="Search name, country or family" aria-label="Search snakes" autocomplete="off" spellcheck="false"><div class="chips" id="kinds" role="group" aria-label="Kind of snake"></div></div></div>
+<div class="wrap">
+<div id="sel">
+<label>Sort by<select id="sort"><option value="n">Name, A to Z</option><option value="v">Most venomous</option><option value="yn">Found most recently</option><option value="yo">Found longest ago</option><option value="len">Longest</option><option value="agg">Most aggressive</option><option value="prox">Closest to humans</option><option value="kill">Most deadly</option><option value="fang">Biggest fangs</option></select></label>
+<label>Lives in<select id="reg"><option value="">Anywhere</option></select></label>
+<label>Home<select id="home"><option value="">Any home</option><option value="t">On the ground</option><option value="a">In trees</option><option value="f">Underground</option><option value="s">Rivers and swamps</option><option value="q">Fresh water</option><option value="m">The sea</option><option value="r">Rocks</option></select></label>
+<label>Danger<select id="ven"><option value="">Any</option><option value="4">Deadly venom</option><option value="3">Venomous</option><option value="2">Mildly venomous</option><option value="1">Probably harmless</option><option value="0">Not known</option></select></label>
+</div>
+<div id="count" aria-live="polite"></div>
+<div id="load">Loading every snake on Earth<u></u><span id="pct">0 KB</span></div>
+<div id="grid"></div><button class="btn" id="more" hidden>Show more snakes</button>
+<div id="none" hidden><p>No snake matches that.</p><button class="btn" id="clear">Clear search</button></div>
+</div>
+</main>
+<main id="one" hidden>
+<style>
+#nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;align-items:center;padding-block:8px}#nav .btn:first-child{margin-right:auto}#nav #fav{min-width:88px}#nav [aria-pressed=true]{background:var(--lime);color:#13240f}
+#pic{border-radius:18px;overflow:hidden}#cap{font-size:13px;color:var(--dim);margin:7px 0 0}#jump{background:none;border:0;padding:0;color:var(--lime);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+#prof{display:grid;gap:22px;padding-bottom:36px}#prof>div.c{display:contents}
+#hd h2{font-size:clamp(28px,7vw,48px);color:var(--lime)}#hd p{margin:6px 0 0}#hd em{color:var(--dim)}
+.tag{display:inline-block;background:var(--lime);color:#13240f;font-weight:800;font-size:14px;border-radius:14px;padding:2px 11px;margin:0 8px 4px 0}.tag.o{background:none;color:var(--dim);border:1px solid var(--line)}
+#dials{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dial{background:var(--up);border-radius:16px;padding:13px 9px 11px;text-align:center}.dial h3{font:800 15px Figtree,sans-serif}.dial svg{width:100%;max-width:220px;display:block;margin:5px auto 0}
+.dial strong{display:block;font:400 30px/1.05 "Bowlby One",Impact,sans-serif}.dial strong.w{font-size:17px;padding-top:6px}.dial span{color:var(--dim);font-size:13px;line-height:1.3;display:block;margin-top:4px}
+.nd{transform-origin:100px 100px;transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
+#facts{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-block:1px solid var(--line)}
+#facts div{background:var(--bg);padding:11px 8px}#facts div:nth-child(odd){padding-left:12px}#facts .w{grid-column:1/-1;padding-left:12px}
+dt{color:var(--dim);font-size:13px}dd{margin:0;font-weight:600;line-height:1.35}
+#prof h3.t{font-size:20px;margin-bottom:10px}#prof p.d{margin:0;max-width:64ch}#spot{margin:0;padding-left:20px}#spot li::marker{color:var(--lime)}
+#skin{border-radius:16px;overflow:hidden;margin-bottom:12px}
+#siz div{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;font-size:15px;margin-top:8px}#siz i{height:18px;border-radius:9px;background:var(--lime);width:var(--p);display:block;min-width:3px}#siz i.h{background:#fff}
+#fg svg{width:100%;display:block}#real{display:flex;flex-wrap:wrap;gap:10px}#real a{text-decoration:none;display:inline-flex;align-items:center}
+#gap{background:var(--up);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--dim)}#gap b{color:var(--ink)}
+#live{background:var(--up);border-radius:16px;padding:14px}#live h3{font-size:19px;margin-bottom:4px}#live p.sub{margin:0 0 12px;font-size:14px;color:var(--dim)}
+#live .out{white-space:pre-wrap;margin:12px 0 0}#live .src{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px}
+#live .src a{color:var(--lime);overflow-wrap:anywhere}#live .err{color:#ffb52e;margin:10px 0 0;font-size:14px}#live time{display:block;margin-top:10px;font-size:13px;color:var(--dim)}
+@media(min-width:860px){#prof{grid-template-columns:1.1fr 1fr;gap:34px;align-items:start}#prof>div.c{display:grid;gap:24px;align-content:start}}
+</style>
+<div class="wrap"><div id="nav"><button class="btn" id="back">All snakes</button><button class="btn" id="fav" aria-pressed="false">Save</button><button class="btn" id="prev" aria-label="Previous snake">&lt;</button><button class="btn" id="next" aria-label="Next snake">&gt;</button></div><div id="prof"></div></div>
+</main>
+<footer>
+<style>footer{background:#081b13}footer .wrap{padding-block:26px calc(40px + env(safe-area-inset-bottom));font-size:15px;color:var(--dim)}footer p{max-width:74ch;margin:0 0 10px}footer strong{color:var(--ink)}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--lime);font-weight:800}footer a{color:var(--lime)}</style>
+<div class="wrap"><p><strong>Never touch or pick up a wild snake, even one that looks dead or harmless.</strong> If anyone is bitten, keep still, tell an adult and call an ambulance straight away (112 in Europe, 999 in the UK).</p>
+<details><summary>Where the facts come from, and what is missing</summary>
+<p><strong>The list.</strong> All 4,251 snake species accepted by The Reptile Database in its October 2026 release, in 33 families. New species are named every year, so the list grows: 957 of these were first described in the year 2000 or later.</p>
+<p><strong>What is measured, and what is not.</strong> Scientists have measured venom properly for only a small number of species. Fifty snakes here have a full profile with researched figures. For the rest the app shows what the scientific databases record (family, size, colours, pattern, home, country, year) and says plainly when something is unknown. It never fills a gap with a guess.</p>
+<p><strong>Every snake gets all four meters</strong>, and each one says how it was worked out. <em>Measured figures</em> means published numbers for that species. <em>Estimated from close relatives</em> means the figure comes from the genus it belongs to, where the venom and snakebite literature has studied its cousins. <em>Estimated from its family, size and home</em> means nobody has studied it or its close relatives, so the meter is worked out from the recorded traits it does have.</p>
+<p><strong>Venommeter.</strong> Measured from the LD50, the dose in milligrams per kilogram that kills half of the mice in a lab test. 0.025 scores 100, and every ten times weaker loses 30 points. Estimates use the same scale, taken from the species in that genus that have been tested, or from the danger group and fang type its family places it in.</p>
+<p><strong>Aggression</strong> is how readily a snake stands its ground and bites rather than fleeing. Estimates start from how its genus is described in the literature, then allow for its size, whether it burrows or lives at sea, and whether it is active at night.</p>
+<p><strong>Closeness to humans</strong> is worked out from how many people live in the countries it is recorded from, how wide its range is, whether it uses open and farmed country or deep forest, whether it burrows, climbs or lives at sea, and how threatened it is.</p>
+<p><strong>Fatality</strong> is deaths per 100 bites with no treatment at all. Estimates come from the genus where bites have been recorded, and otherwise from venom strength, fang type and body size, because venom only counts if the snake can get it into you. With fast hospital care the real figure is far lower for almost every snake here.</p>
+<p><strong>An estimate is not a measurement.</strong> Most of these snakes have never been near a laboratory. The meters let you compare and sort 4,251 species, but a number for an unstudied snake carries the uncertainty of its whole family.</p>
+<p><strong>"Probably harmless" is not a promise.</strong> Many snakes have never been studied. Treat every snake as dangerous.</p>
+<p><strong>Pictures</strong> are drawings, not photographs. The fifty detailed snakes are drawn from their real markings. All others are drawn from the colour and pattern recorded in the scientific databases, and where no colour is recorded the snake is drawn plain. They show family, size, home and recorded colour, and nothing more, so never use one to decide whether a wild snake is safe. Each profile links to real photos.</p>
+<p><strong>Sources.</strong> Taxonomy: The Reptile Database (Uetz, P., Freed, P., Aguilar, R., Reyes, F., Kudera, J. &amp; Hošek, J., eds.), <a href="http://www.reptile-database.org">reptile-database.org</a>, CC BY 4.0. Species data, venom status and common names: <a href="https://github.com/Shashwat-06/indian-snake-database">Indian Snake Database</a> by Shashwat, CC BY-SA 4.0, adapted here (reshaped, scored and merged with other sources). Traits: <a href="https://doi.org/10.1111/geb.13812">SquamBase</a> (Meiri 2024) and <a href="https://doi.org/10.1038/s41597-024-03079-5">ReptTraits</a> (Oskyrko et al. 2024). Occurrence data: GBIF.org and its publishers. Venom figures for the fifty: Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_dangerous_snakes">List of dangerous snakes</a> and <a href="https://en.wikipedia.org/wiki/Venomous_snake">Venomous snake</a>, and Ernst and Zug's table at <a href="https://untamedscience.com/blog/most-venomous-snakes-in-the-world/">Untamed Science</a>. This app's data is shared under CC BY-SA 4.0.</p>
+</details></div>
+</footer>
+<script src="snakes.js"></script><script src="draw.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slug=s=>s.toLowerCase().replace(/['()]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const clamp=x=>Math.max(1,Math.min(100,Math.round(x))),col=p=>`var(--c${p>80?4:p>60?3:p>40?2:p>20?1:0})`;
+const VEN=['Not known','Probably harmless','Mildly venomous','Venomous','Deadly venom'],VB=[0,3,25,60,88];
+const FANG=['Not recorded','No fangs','Fangs at the back of the mouth','Fixed fangs at the front','Folding fangs at the front'];
+const HOME={t:'On the ground',a:'In trees',f:'Underground',s:'Rivers and swamps',q:'Fresh water',m:'The sea',r:'Among rocks'};
+const ACT={n:'At night',d:'By day',c:'Day and night',e:'Dawn and dusk'},REP={o:'Lays eggs',v:'Live young',b:'Both'},PUP={r:'Round',v:'Vertical slit',h:'Horizontal'};
+const PAT={u:'plain',b:'banded',o:'blotched',s:'striped'};
+const KINDS=[['','All'],['SAVED','Saved'],['DETAIL','Full profiles'],['Elapidae','Cobras & kin'],['Viperidae','Vipers'],['Colubridae','Colubrids'],['Pythonidae','Pythons'],['Boidae','Boas'],['SEA','Sea snakes'],['BLIND','Blind snakes'],['Lamprophiidae','Lamprophiids'],['Homalopsidae','Mud snakes'],['Atractaspididae','Mole vipers'],['Uropeltidae','Shield-tails'],['Pareidae','Snail-eaters'],['Psammophiidae','Sand snakes'],['OTHER','Other families']];
+const BLIND=['Typhlopidae','Leptotyphlopidae','Anomalepididae','Gerrhopilidae','Xenotyphlopidae'];
+const MAIN=new Set(['Elapidae','Viperidae','Colubridae','Pythonidae','Boidae','Lamprophiidae','Homalopsidae','Atractaspididae','Uropeltidae','Pareidae','Psammophiidae',...BLIND]);
+const store={get(){try{return JSON.parse(localStorage.getItem('sb-fav'))||[]}catch(e){return[]}},set(v){try{localStorage.setItem('sb-fav',JSON.stringify(v))}catch(e){}}};
+let fav=store.get(),kind='',shown=[],scroll=0,page=0,SP=[],FAM=[],CN={},byId={},cur,PER=48;
+const DET={};for(const d of SNAKES)DET[d.s]=d;
+
+fetch('all.json').then(async r=>{const t=+r.headers.get('content-length')||1256000;const rd=r.body.getReader();let got=0,ch=[];
+ for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('load').style.setProperty('--p',Math.min(99,got/t*100)+'%');$('pct').textContent=(got/1024|0).toLocaleString()+' KB'}
+ return JSON.parse(new TextDecoder().decode(new Blob(ch).stream?await new Blob(ch).arrayBuffer():ch[0]))}).then(D=>{
+ FAM=D.fam;CN=D.cn;SP=D.sp;
+ for(const s of SP){s.fam=FAM[s.f];s.id=slug(s.n);byId[s.id]=s;const d=DET[s.n];
+  const nm=x=>String(x||'').replace(/^\(([^)]*)\)\s*/,(m,g)=>/ or$/i.test(g)?'':g+' ').replace(/\s*\([^)]*\)/g,'').replace(/^[a-z]+:\s*/,'').trim();
+  let all=[s.c,...(s.c2||[])].map(nm).filter(Boolean);
+  if(d){s.d=d;all=[d.n,...all.filter(x=>x.toLowerCase()!=d.n.toLowerCase())]}
+  s.v2=s.S[0];s.agg=s.S[1];s.prox=s.S[2];s.kill=s.S[3];
+  s.c=all[0]||'';s.c2=all.slice(1,4);s.countries=(s.co||[]).map(c=>CN[c]).filter(Boolean);
+  s.hay=[s.n,...all,s.fam,s.g,(s.r||[]).join(' '),s.countries.join(' '),d?d.w:'',[...(s.ls||'')].map(k=>HOME[k]).join(' '),VEN[s.v],s.v>1?'venomous':'',d?'detailed profile':'',s.y].join(' ').toLowerCase()}
+ $('kinds').innerHTML=KINDS.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k==''}">${l}</button>`).join('');
+ $('reg').innerHTML+=['Africa','Asia','Europe','North America','South America','Oceania','Ocean'].map(r=>`<option value="${r}">${r=='Oceania'?'Australia and Pacific':r=='Ocean'?'The open sea':r}</option>`).join('');
+ $('sub').textContent=SP.length.toLocaleString()+' species, the whole of science\u2019s list';
+ $('load').hidden=true;list();route()});
+
+const io=new IntersectionObserver(E=>{for(const e of E)if(e.isIntersecting){io.unobserve(e.target);const s=byId[e.target.dataset.id];drawSnake(e.target,{n:s.n,s:s.n,art:s.d?s.d.art:autoArt(s,FAM)},440)}},{rootMargin:'400px'});
+function card(s){const b=document.createElement('button');b.className='card';const m=$('sort').value,show=M[m]||'v';
+ const p=s[show],lab=p,st=s.B[SI[show]]=='m'?'':'~';
+ const meta=m=='len'?`${s.L?s.L+' cm':'Length not recorded'}`:m=='yn'||m=='yo'?`Found in ${s.y}`:m=='fang'?(s.d?`Fangs ${s.d.fang} mm`:FANG[s.ft]):'';
+ b.innerHTML=`<canvas data-id="${s.id}" width="4" height="3" aria-hidden="true"></canvas><div><b>${esc(s.c||s.n)}</b>${s.c?`<i>${esc(s.n)}</i>`:''}
+ <span class="m">${meta?esc(meta):`<span class="dot" style="--c:${col(p)}"></span><u style="--p:${p}%;--c:${col(p)}"></u><b style="font-size:13px">${st}${lab}</b>`}</span></div>`;
+ b.onclick=()=>{scroll=scrollY;location.hash=s.id};io.observe(b.firstChild);return b}
+const M={v:'v2',agg:'agg',prox:'prox',kill:'kill'},SI={v2:0,agg:1,prox:2,kill:3};
+function list(reset=true){if(reset)page=0;
+ if(reset){const q=$('q').value.toLowerCase().trim().split(/\s+/).filter(Boolean),so=$('sort').value,rg=$('reg').value,hm=$('home').value,vn=$('ven').value;
+  shown=SP.filter(s=>{
+   if(kind=='SAVED'){if(!fav.includes(s.id))return false}
+   else if(kind=='DETAIL'){if(!s.d)return false}
+   else if(kind=='SEA'){if(!(s.ls||'').includes('m'))return false}
+   else if(kind=='BLIND'){if(!BLIND.includes(s.fam))return false}
+   else if(kind=='OTHER'){if(MAIN.has(s.fam))return false}
+   else if(kind&&s.fam!=kind)return false;
+   if(rg&&!(s.r||[]).includes(rg))return false;if(hm&&!(s.ls||'').includes(hm))return false;
+   if(vn!==''&&s.v!=+vn)return false;return q.every(w=>s.hay.includes(w))});
+  const nm=s=>(s.c||s.n).toLowerCase().startsWith(q.join(' '))?0:1,A=(a,b)=>(a.c||a.n).localeCompare(b.c||b.n);
+  shown.sort(so=='n'?(a,b)=>nm(a)-nm(b)||A(a,b):so=='yn'?(a,b)=>b.y-a.y||A(a,b):so=='yo'?(a,b)=>a.y-b.y||A(a,b):so=='len'?(a,b)=>b.L-a.L||A(a,b):so=='v'?(a,b)=>b.v2-a.v2||A(a,b):so=='fang'?(a,b)=>((b.d&&b.d.fang)||b.ft*-1)-((a.d&&a.d.fang)||a.ft*-1)||A(a,b):(a,b)=>b[so]-a[so]||A(a,b));
+  $('grid').replaceChildren();
+  $('count').innerHTML=`<b>${shown.length.toLocaleString()}</b> of ${SP.length.toLocaleString()} snakes`;$('none').hidden=!!shown.length;
+  $('none').firstChild.textContent=kind=='SAVED'&&!fav.length?'Nothing saved yet. Open a snake and tap Save.':'No snake matches that.'}
+ const n=shown.slice(page*PER,++page*PER);$('grid').append(...n.map(card));$('more').hidden=page*PER>=shown.length}
+$('more').onclick=()=>list(false);
+for(const i of['q','sort','reg','home','ven'])$(i)[i=='q'?'oninput':'onchange']=()=>list();
+$('kinds').onclick=e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;for(const x of $('kinds').children)x.setAttribute('aria-pressed',x.dataset.k==kind);list()};
+$('clear').onclick=()=>{$('q').value='';$('reg').value='';$('home').value='';$('ven').value='';kind='';for(const x of $('kinds').children)x.setAttribute('aria-pressed',x.dataset.k=='');list()};
+addEventListener('scroll',()=>{if(!$('more').hidden&&innerHeight+scrollY>document.body.scrollHeight-600)list(false)},{passive:true});
+
+const pt=(r,a)=>[100-r*Math.cos(a),100-r*Math.sin(a)].map(x=>x.toFixed(1)).join(' ');
+function dial(t,p,note,word){let z='';for(let i=0;i<5;i++){const a=(i+.03)*Math.PI/5,b=(i+.97)*Math.PI/5;z+=`<path d="M${pt(80,a)}A80 80 0 0 1 ${pt(80,b)}" fill="none" stroke="var(--c${i})" stroke-width="17" ${p?'':'opacity=".3"'}/>`}
+ return `<div class="dial"><h3>${t}</h3><svg viewBox="0 0 200 116" role="img" aria-label="${t}: ${word||p+' out of 100'}">${z}${p?`<g class="nd" data-r="${(p-1)/99*180-90}" style="transform:rotate(-90deg)"><path d="M95 100L100 30L105 100Z" fill="#fff"/></g>`:''}<circle cx="100" cy="100" r="10" fill="${p?'#fff':'#5c7a68'}"/><circle cx="100" cy="100" r="4" fill="#163a2b"/></svg><strong class="${word?'w':''}">${word||p}</strong><span>${note}</span></div>`}
+const word=(p,w)=>w[Math.min(4,Math.floor((p-1)/20))];
+function fangSvg(mm){const W=320,x=m=>10+m*5;let t='';for(let m=0;m<=60;m+=5)t+=`<path d="M${x(m)} 74V${m%10?81:86}" stroke="#b4cbb5" stroke-width="1.5"/>`+(m%10?'':`<text x="${x(m)}" y="101" fill="#b4cbb5" font-size="13" text-anchor="middle">${m}</text>`);const L=mm*5,h=Math.max(5,L*.17+4);
+ return `<svg viewBox="0 0 ${W} 106" role="img" aria-label="Fang of ${mm} millimetres on a ruler"><path d="M10 74H310" stroke="#b4cbb5" stroke-width="1.5"/>${t}<path d="M10 ${64-h}Q${10+L*.6} ${60-h} ${10+L} 68Q${10+L*.5} ${64-h*.1} 10 66Z" fill="#fffbe8"/></svg>`}
+function show(s){cur=s;const d=s.d,E=(d&&d.est)||'',e=(k,t)=>E.includes(k)?t+' (estimate)':t;
+ const names=[s.c,...(s.c2||[])].filter(Boolean),home=[...(s.ls||'')].map(k=>HOME[k]).filter(Boolean),L=s.L;
+ const max=Math.max((d?d.max*100:L)||100,175);
+ const CLS={Elapidae:'Elapid (cobra family)',Viperidae:'True viper',Pythonidae:'Python',Boidae:'Boa',Colubridae:'Colubrid'}[s.fam]||s.fam;
+
+ const BAS={m:'Measured figures',g:'Estimated from close relatives',f:'Estimated from its family, size and home'};
+ const bn=i=>BAS[s.B[i]],E2=k=>d&&E.includes(k);
+ const vnote=s.B[0]=='m'?(d.ld?e('l',word(s.v2,['Weak venom','Mild venom','Strong venom','Very strong venom','Extreme venom'])):'No venom, measured'):(s.v2<4?'No venom known. '+bn(0):word(s.v2,['Very weak venom','Mild venom','Strong venom','Very strong venom','Extreme venom'])+'. '+bn(0));
+ const anote=word(s.agg,['Very calm','Usually calm','Defends itself','Quick to strike','Very aggressive'])+(s.B[1]=='m'?'':'. '+bn(1));
+ const pnote=word(s.prox,['Far from people','Rarely near people','Sometimes near people','Often near people','Lives among people'])+(s.B[2]=='m'?'':'. '+bn(2));
+ const knote=s.kill<2?'Deaths almost unknown':`About ${s.kill} in 100 would die`;
+ $('prof').innerHTML=`<div class="c">
+ <div><div id="pic"><canvas id="big" role="img" aria-label="Drawing of ${esc(s.c||s.n)}" width="4" height="3"></canvas></div><p id="cap">${d?'Drawing based on this snake\u2019s real markings.':s.cl?`Drawing from the recorded colours (${esc(s.cl.join(', '))}) and ${s.p?esc([...s.p].map(k=>PAT[k]).join('/')):'no recorded'} pattern. Not a portrait.`:'No colours are recorded for this species, so it is drawn plain. Not a portrait.'} <button id="jump">See real photos</button></p></div>
+ <div id="hd"><h2>${esc(s.c||s.n)}</h2><p>${names.length?`<em>${esc(s.n)}</em><br>`:''}<span class="tag">${esc(CLS)}</span>${home.map(h=>`<span class="tag o">${h}</span>`).join('')}${names.slice(1).length?`<br><span style="font-size:15px;color:var(--dim)">Also called ${esc(names.slice(1).join(', '))}</span>`:''}</p></div>
+ ${d?`<p class="d">${esc(d.d)}</p>`:s.kf?`<p class="d">${esc(s.kf)}</p>`:''}
+ ${d||s.kf||s.tm?`<section><h3 class="t">Skin and features</h3><div id="skin"><canvas id="sk" role="img" aria-label="Close-up of the scales" width="2" height="1"></canvas></div>${d?`<ul id="spot">${d.k.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:s.tm?`<p style="margin:0">${esc(s.tm)}</p>`:''}</section>`:''}
+ </div><div class="c">
+ <div id="dials">${dial('Venommeter',s.v2,vnote)}${dial('Aggression',s.agg,anote)}${dial('Close to humans',s.prox,pnote)}${dial('Fatality if untreated',s.kill,E2('k')?knote+' (estimate)':s.B[3]=='m'?knote:knote+'. '+bn(3))}</div>
+ <dl id="facts">
+ <div class="w"><dt>Where it lives</dt><dd>${d?esc(d.w):s.countries.length?esc(s.countries.slice(0,14).join(', '))+(s.countries.length>14?` and ${s.countries.length-14} more countries`:''):(s.r||[]).length?esc(s.r.join(', ')):s.df?'Only known from '+esc(s.df):'Not recorded'}</dd></div>
+ <div><dt>Family</dt><dd>${esc(s.fam)}</dd></div><div><dt>Year it was found</dt><dd>${s.y}${s.df?`, in ${esc(s.df)}`:''}</dd></div>
+ <div><dt>Length</dt><dd>${d?`${d.len} m, up to ${d.max} m`:L?`Up to ${L>=100?(L/100).toFixed(L>=1000?1:2)+' m':L+' cm'}`:'Not recorded'}</dd></div>
+ <div><dt>Home</dt><dd>${home.join(', ')||'Not recorded'}</dd></div>
+ <div><dt>Fangs</dt><dd>${d?(d.fang?e('f',d.ft):'No fangs, small curved teeth'):esc(FANG[s.ft])}</dd></div>
+ <div><dt>Venom per bite</dt><dd>${d?e('y',d.yt||(d.mg?`About ${d.mg} mg, record ${d.mgMax} mg`:'None')):'Not measured'}</dd></div>
+ <div><dt>What the venom does</dt><dd>${d?esc(d.vk):s.vt?esc(s.vt.map(x=>({neurotoxic:'attacks nerves',cytotoxic:'destroys flesh',hemotoxic:'attacks blood',myotoxic:'attacks muscle',nephrotoxic:'attacks kidneys'}[x]||x)).join(', ')):s.v>1?'Not studied':'No venom known'}</dd></div>
+ <div><dt>Venom strength (LD50)</dt><dd>${d?(d.ld?e('l',d.ld+' mg/kg'+(d.route?', '+d.route:'')):'Not venomous'):'Never measured'}</dd></div>
+ <div><dt>Awake</dt><dd>${ACT[s.a]||'Not recorded'}</dd></div><div><dt>Eyes</dt><dd>${PUP[s.pu]||'Not recorded'}</dd></div>
+ <div><dt>Young</dt><dd>${REP[s.rp]?REP[s.rp]+(s.br?`, ${s.br[0]} to ${s.br[1]} at a time`:''):'Not recorded'}</dd></div>
+ ${s.el?`<div><dt>Height above sea level</dt><dd>${s.el[0]} to ${s.el[1]} m</dd></div>`:''}
+ ${s.iu?`<div><dt>Survival</dt><dd>${esc(s.iu)}</dd></div>`:''}
+ ${s.h?`<div class="w"><dt>Habitat</dt><dd>${esc(s.h.join(', ').replace(/\b\w/g,c=>c.toUpperCase()))}</dd></div>`:''}
+ </dl>
+ ${d||L?`<section id="siz"><h3 class="t">How long is it?</h3>
+ <div>Snake<i style="--p:${(d?d.len*100:L)/max*100}%"></i></div>${d?`<div>Record<i style="--p:${d.max*100/max*100}%;opacity:.45"></i></div>`:''}
+ <div>Adult 1.75 m<i class="h" style="--p:${175/max*100}%"></i></div></section>`:''}
+ ${d&&d.fang?`<section id="fg"><h3 class="t">Fang size in millimetres</h3>${fangSvg(d.fang)}</section>`:''}
+ <section id="real"><h3 class="t" style="width:100%">See real photos</h3><a class="btn" href="https://www.inaturalist.org/search?q=${encodeURIComponent(s.n)}">iNaturalist</a><a class="btn" href="https://en.wikipedia.org/wiki/${encodeURIComponent(s.n.replace(/ /g,'_'))}">Wikipedia</a><a class="btn" href="https://reptile-database.reptarium.cz/species?genus=${encodeURIComponent(s.g||'')}&species=${encodeURIComponent(s.n.split(' ')[1]||'')}">Reptile Database</a></section>
+ <section id="live" hidden><h3 class="t">Latest from the web</h3><p class="sub">Everything above was fixed when this app was built. This asks Claude to search the web right now for anything newer about this species.</p><button class="btn" id="askBtn">Check for the latest</button><div id="liveOut" aria-live="polite"></div></section>
+ ${d?'':`<p id="gap"><b>No one has measured this species.</b> Its four meters are worked out from what is known about its close relatives and from its family, size, fangs and home, so treat them as a rough guide, not a fact about this snake. The facts above come from the scientific databases, and anything they do not record is left empty. Treat every snake as dangerous.</p>`}
+ </div>`;
+ {const F=$('facts').children;if(F.length%2)F[F.length-1].classList.add('w');const j=$('jump');if(j)j.onclick=()=>$('real').scrollIntoView({behavior:'smooth',block:'start'})}
+ $('list').hidden=true;$('one').hidden=false;scrollTo(0,0);favb();
+ const art=d?d.art:autoArt(s,FAM);drawSnake($('big'),{n:s.n,s:s.n,art},1200);if($('sk'))drawSkin($('sk'),{n:s.n,s:s.n,art},1000);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.nd').forEach(n=>n.style.transform=`rotate(${n.dataset.r}deg)`)));
+ wireLive(s)}
+
+/* Live lookup: the page cannot reach websites itself, so it asks Claude to search and show its sources. */
+let SAMPLE,SLIM,asked=0;const LIVE={};
+const liveReady=async()=>{if(SAMPLE===undefined){SAMPLE=await window.claude?.use?.('sample')||null;SLIM=SAMPLE?await SAMPLE.limits().catch(()=>null):null}return SAMPLE&&SLIM&&SLIM.webSearch};
+function wireLive(s){const sec=$('live'),out=$('liveOut');if(!sec)return;out.replaceChildren();
+ liveReady().then(ok=>{if(!ok||cur!=s)return;sec.hidden=false;
+  if(LIVE[s.n])return paintLive(LIVE[s.n]);
+  $('askBtn').onclick=()=>runLive(s)})}
+function paintLive(res){const out=$('liveOut');out.replaceChildren();$('askBtn').hidden=true;
+ const p=document.createElement('p');p.className='out';p.textContent=res.text;out.append(p);
+ if(res.sources&&res.sources.length){const ul=document.createElement('ul');ul.className='src';
+  for(const x of res.sources){if(!/^https?:\/\//.test(x.url||''))continue;const li=document.createElement('li'),a=document.createElement('a');
+   a.href=x.url;a.textContent=x.title||x.url;a.rel='noopener';li.append(a);ul.append(li)}
+  if(ul.children.length)out.append(ul)}
+ const t=document.createElement('time');t.textContent='Searched '+res.when;out.append(t)}
+async function runLive(s){const out=$('liveOut'),btn=$('askBtn');if(asked>8){out.textContent='';return}
+ btn.disabled=true;btn.textContent='Searching the web\u2026';out.replaceChildren();
+ const p=document.createElement('p');p.className='out';out.append(p);asked++;
+ const q=`Search the web for the latest published information about the snake species ${s.n}${s.c?' (commonly called the '+s.c+')':''}.
+Report only what you find in the sources, in plain English a 10-year-old can read, in at most 120 words:
+1. Any change to its scientific name, or if it has been split, merged or moved to another genus since 2024.
+2. Any new research on its venom, size, behaviour or where it lives.
+3. Its current IUCN conservation status if the sources give one.
+4. Anything else newsworthy about this species.
+If the sources say nothing new about it, say exactly that in one sentence. Do not give first aid or medical advice. Do not guess: if you did not find something, leave it out.`;
+ try{const res=await SAMPLE(q,{webSearch:true,modelTier:'default',onText:({text})=>{p.textContent=text}});
+  const r={text:res.text||'Nothing came back. Try again in a moment.',sources:res.sources||[],when:new Date().toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})};
+  LIVE[s.n]=r;if(cur==s)paintLive(r)}
+ catch(e){btn.disabled=false;btn.textContent='Try again';out.replaceChildren();const d=document.createElement('p');d.className='err';
+  d.textContent=e&&e.code=='rate_limited'?'Too many searches just now. Wait a minute and try again.':e&&e.code=='not_granted'?'Web search is not switched on for this page.':'That search did not work. Try again in a moment.';
+  out.append(d);if(e&&e.code=='not_granted')$('live').hidden=true}}
+const favb=()=>{const on=fav.includes(cur.id);$('fav').setAttribute('aria-pressed',on);$('fav').textContent=on?'Saved':'Save'};
+$('fav').onclick=()=>{fav=fav.includes(cur.id)?fav.filter(x=>x!=cur.id):[...fav,cur.id];store.set(fav);favb()};
+const step=k=>{const A=shown.includes(cur)?shown:SP,i=A.indexOf(cur);location.hash=A[(i+k+A.length)%A.length].id};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('back').onclick=()=>{location.hash='all'};
+const route=()=>{const s=byId[decodeURIComponent(location.hash.slice(1))];if(s)show(s);else{const was=!$('one').hidden;$('one').hidden=true;$('list').hidden=false;if(was)scrollTo(0,scroll)}};
+addEventListener('hashchange',route);
+}</script>
+</body></html>
